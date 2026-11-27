@@ -37,8 +37,8 @@ Dart Version: 3.13.5 <br /> <br />
 | `duration`                            | This parameter is the duration for the animation with default value 1000 ms                                                                                              |
 | `backgroundDecoration`                | This parameter is the background decoration behind of the percentage view                                                                                                |
 | `percentageDecoration`                | This parameter is the percentage decoration                                                                                                                              |
-| `backgroundColor`                     | This parameter is the background color behind of the percentage view with default value black26                                                                          |
-| `percentageColor`       | This parameter is the percentage color, defaults to the theme's primary color                                                     |
+| `backgroundColor`                     | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity                                                   |
+| `percentageColor`                     | This parameter is the percentage color, defaults to the theme's primary color                                                                                            |
 | `leftRightText`                       | This parameter is the enum value for the left and right text (min and max value - label) - accepted value `leftOnly`, `rightOnly`, `both`, `none`, default value: `none` |
 | `leftTextStyle`                       | This parameter is the text style for the left text                                                                                                                       |
 | `rightTextStyle`                      | This parameter is the text style for the right text                                                                                                                      |
@@ -60,7 +60,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `percentageStrokeWidth` | This parameter is the stroke width for the percentage gradient circle                                                             |
 | `backgroundStrokeWidth` | This parameter is the stroke width for the background gradient circle                                                             |
 | `percentageColor`       | This parameter is the percentage color, defaults to the theme's primary color                                                     |
-| `backgroundColor`       | This parameter is the circle color behind of the percentage                                                                       |
+| `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
 | `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
@@ -77,7 +77,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `percentageStrokeWidth` | This parameter is the stroke width for the background gradient circle                                                             |
 | `backgroundStrokeWidth` | This parameter is the background stroke width behind of the percentage view                                                       |
 | `percentageColor`       | This parameter is the percentage color, defaults to the theme's primary color                                                     |
-| `backgroundColor`       | This parameter is the circle color behind of the percentage                                                                       |
+| `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
 | `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
@@ -95,7 +95,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `backgroundStrokeWidth` | This parameter is the stroke width for the background gradient circle                                                             |
 | `bottomColor`           | This parameter is the bottom color for the percentage                                                                             |
 | `topColor`              | This parameter is the remaining color for the percentage circle                                                                   |
-| `backgroundColor`       | This parameter is the circle color behind of the percentage                                                                       |
+| `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
 | `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
@@ -117,7 +117,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `amplitudeEnd`          | This parameter is the amplitude end with default value 10 (amplitudeEnd >= 0)                                                     |
 | `backgroundStrokeWidth` | This parameter is the stroke width for the background gradient circle                                                             |
 | `bottomColor`           | This parameter is the bottom color for the percentage                                                                             |
-| `backgroundColor`       | This parameter is the circle color behind of the percentage                                                                       |
+| `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
 | `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
