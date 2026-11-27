@@ -175,6 +175,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   size: 120,
                   duration: 2000,
                   backgroundStrokeWidth: 2,
+                  waveColor: Colors.green,
                   backgroundColor: Colors.teal.shade400,
                   centerTextStyle: TextStyle(
                     color: _currentValue < 50 ? Colors.black : Colors.white,
