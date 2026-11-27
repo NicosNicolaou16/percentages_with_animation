@@ -123,7 +123,7 @@ class _WavePercentageState extends State<WavePercentage>
   void initState() {
     super.initState();
 
-    /// Wave color animation
+    /// Wave movement animation
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 4),
@@ -180,8 +180,9 @@ class _WavePercentageState extends State<WavePercentage>
   void didUpdateWidget(covariant WavePercentage oldWidget) {
     super.didUpdateWidget(oldWidget);
 
-    // flattened at 100% (un-flattening restores the user's amplitudes anyway).
-    // Without this, amplitude changes after the first build are ignored.
+    // Apply new amplitudes, unless the wave is currently flattened at 100%
+    // (un-flattening restores the user's amplitudes anyway). Without this,
+    // amplitude changes after the first build are ignored.
     if (!_isFlattened &&
         (oldWidget.amplitudeBegin != widget.amplitudeBegin ||
             oldWidget.amplitudeEnd != widget.amplitudeEnd)) {
