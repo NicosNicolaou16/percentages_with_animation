@@ -93,7 +93,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `duration`              | This parameter is the duration for the animation with default value 1000 ms                                                       |
 | `percentageStrokeWidth` | This parameter is the stroke width for the percentage gradient circle                                                             |
 | `backgroundStrokeWidth` | This parameter is the stroke width for the background gradient circle                                                             |
-| `bottomColor`           | This parameter is the color at the bottom of the fill, defaults to the theme's primary color                                      |
+| `bottomColor`           | This parameter is the bottom color for the percentage                                                                             |
 | `topColor`              | This parameter is the color the fill fades to (also the empty area), defaults to the theme's surface color                        |
 | `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
