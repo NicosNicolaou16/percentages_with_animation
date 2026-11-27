@@ -26,10 +26,11 @@ class LinearPercentage extends StatefulWidget {
   /// This parameter is the percentage decoration
   final Decoration? percentageDecoration;
 
-  /// This parameter is the background color behind of the percentage view with default value black26
+  /// The track color behind the percentage bar, defaults to the theme's
+  /// onSurface color at about 26% opacity
   final Color? backgroundColor;
 
-  /// This parameter is the percentage color with default value black
+  /// The percentage bar color, defaults to the theme's primary color
   final Color? percentageColor;
 
   /// This parameter is the enum value for the left and right text (min and max value - label) - accepted value `leftOnly`, `rightOnly`, `both`, `none`, default value: `none`
