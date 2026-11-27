@@ -20,16 +20,16 @@ class CirclePercentage extends StatefulWidget {
   final double backgroundStrokeWidth;
 
   /// This parameter is the bottom color for the percentage
-  final Color percentageColor;
+  final Color? percentageColor;
 
   /// This parameter is the circle color behind of the percentage
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   /// This parameter is a custom center text with default value null (if it null then show the percentage value)
   final String? centerText;
 
   /// This parameter is the text style of the label for the percentage text
-  final TextStyle centerTextStyle;
+  final TextStyle? centerTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
   final bool showPercentageSymbol;
@@ -44,10 +44,10 @@ class CirclePercentage extends StatefulWidget {
     this.size = 100,
     this.duration = 1000,
     required this.backgroundStrokeWidth,
-    this.percentageColor = Colors.black,
-    this.backgroundColor = Colors.black12,
+    this.percentageColor,
+    this.backgroundColor,
     this.centerText,
-    this.centerTextStyle = const TextStyle(color: Colors.black),
+    this.centerTextStyle,
     this.showPercentageSymbol = false,
     this.onCurrentValue,
   })  : assert(maxPercentage > 0),
@@ -65,6 +65,9 @@ class _CirclePercentageState extends State<CirclePercentage> {
 
   @override
   Widget build(BuildContext context) {
+    final percentageColor =
+        widget.percentageColor ?? context.defaultPercentageColor;
+    final backgroundColor = widget.backgroundColor ?? context.defaultRingColor;
     return TweenAnimationBuilder(
       duration: Duration(milliseconds: widget.duration),
       curve: Curves.easeIn,
@@ -94,13 +97,13 @@ class _CirclePercentageState extends State<CirclePercentage> {
             color: Colors.transparent,
             border: Border.all(
               width: widget.backgroundStrokeWidth,
-              color: widget.backgroundColor,
+              color: backgroundColor,
             ),
           ),
           child: CustomPaint(
             painter: FillPainter(
               currentState: value,
-              color: widget.percentageColor,
+              color: percentageColor,
             ),
             child: Center(
               child: Text(
