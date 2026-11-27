@@ -38,16 +38,16 @@ Dart Version: 3.13.5 <br /> <br />
 | `backgroundDecoration`                | This parameter is the background decoration behind of the percentage view                                                                                                |
 | `percentageDecoration`                | This parameter is the percentage decoration                                                                                                                              |
 | `backgroundColor`                     | This parameter is the track color behind the percentage bar, defaults to the theme's onSurface color at about 26% opacity                                                |
-| `percentageColor`                     | This parameter is the percentage color, defaults to the theme's primary color                                                                                            |
+| `percentageColor`                     | This paramete``r is the percentage color, defaults to the theme's primary color                                                                                          |
 | `leftRightText`                       | This parameter is the enum value for the left and right text (min and max value - label) - accepted value `leftOnly`, `rightOnly`, `both`, `none`, default value: `none` |
 | `leftTextStyle`                       | This parameter is the text style for the left text                                                                                                                       |
 | `rightTextStyle`                      | This parameter is the text style for the right text                                                                                                                      |
 | `leftTextRightPadding`                | This parameter is the spacing between the left text and the bar, default value: 5                                                                                        |
 | `rightTextRightPadding`               | This parameter is the spacing between the bar and the right text, default value: 5                                                                                       |
 | `showPercentageOnPercentageView`      | This parameter is the option to show the percentage value on percentage view with default value: false                                                                   |
-| `percentageOnPercentageViewTextStyle` | This parameter is the text style for percentage on percentage view                                                                                                       |
+| `percentageOnPercentageViewTextStyle` | This parameter is the text style for percentage on percentage view, defaults to white or black, whichever contrasts with the bar                                         |
 | `showPercentageSymbol`                | This parameter shows a `%` symbol after the percentage value, default value: false                                                                                       | 
-| `onCurrentValue`                      | This parameter is the call back to get the current percentage value during the animation (optional)                                                                      |
+| `onCurrentValue`                      | This parameter is the call back t``o get the current percentage value during the animation (optional)                                                                    |
 
 ### 🎯 Circular Percentage
 
