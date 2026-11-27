@@ -152,7 +152,7 @@ class _LinearPercentageState extends State<LinearPercentage> {
                         child: Padding(
                           padding: const EdgeInsets.only(right: 8.0),
                           child: widget.showPercentageOnPercentageView == true
-                              ? _labelOnPercentage()
+                              ? _labelOnPercentage(percentageColor)
                               : null,
                         ),
                       );
@@ -204,13 +204,18 @@ class _LinearPercentageState extends State<LinearPercentage> {
     );
   }
 
-  Widget _labelOnPercentage() {
+  Widget _labelOnPercentage(Color barColor) {
+    final onBarColor =
+        ThemeData.estimateBrightnessForColor(barColor) == Brightness.dark
+            ? Colors.white
+            : Colors.black;
     return Align(
       alignment: Alignment.centerRight,
       child: Text(
         "${widget.currentPercentage.formatted.withPercentageSymbol(widget.showPercentageSymbol)}"
         "/${widget.maxPercentage.formatted.withPercentageSymbol(widget.showPercentageSymbol)}",
-        style: widget.percentageOnPercentageViewTextStyle,
+        style: widget.percentageOnPercentageViewTextStyle ??
+            TextStyle(color: onBarColor),
       ),
     );
   }
