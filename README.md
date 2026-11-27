@@ -93,7 +93,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `duration`              | This parameter is the duration for the animation with default value 1000 ms                                                       |
 | `percentageStrokeWidth` | This parameter is the stroke width for the percentage gradient circle                                                             |
 | `backgroundStrokeWidth` | This parameter is the stroke width for the background gradient circle                                                             |
-| `bottomColor`           | This parameter is the bottom color for the percentage                                                                             |
+| `bottomColor`           | This parameter is the color at the bottom of the fill, defaults to the theme's primary color                                      |
 | `topColor`              | This parameter is the color the fill fades to (also the empty area), defaults to the theme's surface color                        |
 | `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
@@ -116,7 +116,6 @@ Dart Version: 3.13.5 <br /> <br />
 | `amplitudeBegin`        | This parameter is the amplitude begin with default value 10 (amplitudeBegin >= 0)                                                 |
 | `amplitudeEnd`          | This parameter is the amplitude end with default value 10 (amplitudeEnd >= 0)                                                     |
 | `backgroundStrokeWidth` | This parameter is the stroke width for the background gradient circle                                                             |
-| `bottomColor`           | This parameter is the bottom color for the percentage                                                                             |
 | `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
 | `centerTextStyle`       | This parameter is the text style of the center text, defaults to the theme's text style                                           |
