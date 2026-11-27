@@ -121,6 +121,8 @@ class _WavePercentageState extends State<WavePercentage>
 
   @override
   void initState() {
+    super.initState();
+
     /// Wave color animation
     _controller = AnimationController(
       vsync: this,
@@ -143,7 +145,6 @@ class _WavePercentageState extends State<WavePercentage>
       end: widget.amplitudeEnd,
     );
     _amplitudeAnimation = _amplitudeTween.animate(_amplitudeController);
-    super.initState();
   }
 
   @override
