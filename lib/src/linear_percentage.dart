@@ -51,7 +51,10 @@ class LinearPercentage extends StatefulWidget {
   /// This parameter is the option to show the percentage value on percentage view with default value: false
   final bool showPercentageOnPercentageView;
 
-  /// This parameter is the text style for percentage on percentage view
+  /// The text style for the label on the percentage bar. Defaults to white or
+  /// black, whichever contrasts with [percentageColor]. When you use
+  /// [percentageDecoration], set this style yourself, because the contrast is
+  /// calculated from [percentageColor], not from the decoration.
   final TextStyle? percentageOnPercentageViewTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
