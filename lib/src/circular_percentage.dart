@@ -22,16 +22,18 @@ class CircularPercentage extends StatefulWidget {
   /// This parameter is the stroke width for the background gradient circle
   final double backgroundStrokeWidth;
 
-  /// This parameter is the bottom color for the percentage
+  /// The fill color for the percentage, defaults to the theme's primary color
   final Color? percentageColor;
 
-  /// This parameter is the circle color behind of the percentage
+  /// The ring color behind the percentage, defaults to the theme's onSurface
+  /// color at about 12% opacity
   final Color? backgroundColor;
 
   /// This parameter is a custom center text with default value null (if it null then show the percentage value)
   final String? centerText;
 
-  /// This parameter is the text style of the label for the percentage text
+  /// The text style for the center text. Defaults to the surrounding text
+  /// style, which already follows the app theme
   final TextStyle? centerTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
