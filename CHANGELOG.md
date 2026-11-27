@@ -2,13 +2,25 @@
 
 Breaking changes:
 - Default colors now follow the app theme (light and dark mode) instead of
-  hard-coded black and white. Colors you pass explicitly are unchanged.
-  To keep the 1.x look, pass the old defaults (e.g. `percentageColor:
-  Colors.black`, `backgroundColor: Colors.black12`, `centerTextStyle:
-  TextStyle(color: Colors.black)`).
-- `centerTextStyle` now defaults to the surrounding theme text style.
+  hard-coded colors. Colors you pass explicitly are unchanged:
+  - `CirclePercentage`, `CircularPercentage`, `LinearPercentage`:
+    `percentageColor` defaults to the theme's primary color (was black).
+  - `GradientCirclePercentage`: `bottomColor` defaults to the theme's primary
+    color (was black) and `topColor` to the theme's surface color (was white).
+  - `WavePercentage`: `waveColor` defaults to the theme's primary color
+    (was green).
+  - The background ring of all circle widgets defaults to a faint theme
+    color (was black12 or white), and the `LinearPercentage` track to a
+    slightly stronger one (was black26).
+- `centerTextStyle` now defaults to the surrounding theme text style
+  (was black).
 - The `LinearPercentage` on-bar label now defaults to white or black,
   whichever contrasts with the bar.
+
+Migration: to keep the 1.x look, pass the old values explicitly, e.g.
+`percentageColor: Colors.black`, `backgroundColor: Colors.black12`,
+`centerTextStyle: const TextStyle(color: Colors.black)`, and for
+`WavePercentage` `waveColor: Colors.green`.
 
 ## 1.1.7
 
