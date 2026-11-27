@@ -110,7 +110,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `waveFrequency`         | This parameter is the wave frequency for the percentage with default value 2                                                      |
 | `size`                  | This parameter is the circle size for the percentage with default size 100                                                        |
 | `duration`              | This parameter is the duration for the animation with default value 1000 ms                                                       |
-| `waveColor`             | This parameter is the wave color with default value green                                                                         |
+| `waveColor`             | This parameter is the wave color, defaults to the theme's primary color                                                           |
 | `colorAnimationBegin`   | This parameter is the color animation begin with default value null (if it null then use the waveColor)                           |
 | `colorAnimationEnd`     | This parameter is the color animation end with default value null (if it null then use the waveColor)                             |
 | `amplitudeBegin`        | This parameter is the amplitude begin with default value 10 (amplitudeBegin >= 0)                                                 |
