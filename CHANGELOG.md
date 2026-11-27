@@ -1,3 +1,15 @@
+## 1.1.8
+
+Breaking changes:
+- Default colors now follow the app theme (light and dark mode) instead of
+  hard-coded black and white. Colors you pass explicitly are unchanged.
+  To keep the 1.x look, pass the old defaults (e.g. `percentageColor:
+  Colors.black`, `backgroundColor: Colors.black12`, `centerTextStyle:
+  TextStyle(color: Colors.black)`).
+- `centerTextStyle` now defaults to the surrounding theme text style.
+- The `LinearPercentage` on-bar label now defaults to white or black,
+  whichever contrasts with the bar.
+
 ## 1.1.7
 
 What's new:
