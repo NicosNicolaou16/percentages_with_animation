@@ -22,7 +22,7 @@ class WavePercentage extends StatefulWidget {
   /// This parameter is the duration for the animation with default value 1000 ms
   final int duration;
 
-  /// This parameter is the wave color with default value green
+  /// The wave color, defaults to the theme's primary color
   final Color? waveColor;
 
   /// This parameter is the color animation begin with default value null (if it null then use the waveColor)
@@ -40,13 +40,14 @@ class WavePercentage extends StatefulWidget {
   /// This parameter is the stroke width for the background gradient circle
   final double backgroundStrokeWidth;
 
-  /// This parameter is the circle color behind of the percentage
+  /// The ring color behind the percentage, defaults to the theme's onSurface
+  /// color at about 12% opacity
   final Color? backgroundColor;
 
   /// This parameter is a custom center text with default value null (if it null then show the percentage value)
   final String? centerText;
 
-  /// This parameter is the text style of the label for the percentage text
+  /// The text style for the center text, defaults to the theme's text style
   final TextStyle? centerTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
