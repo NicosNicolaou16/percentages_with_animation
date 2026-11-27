@@ -38,7 +38,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `backgroundDecoration`                | This parameter is the background decoration behind of the percentage view                                                                                                |
 | `percentageDecoration`                | This parameter is the percentage decoration                                                                                                                              |
 | `backgroundColor`                     | This parameter is the track color behind the percentage bar, defaults to the theme's onSurface color at about 26% opacity                                                |
-| `percentageColor`                     | This paramete``r is the percentage color, defaults to the theme's primary color                                                                                          |
+| `percentageColor`                     | This parameter is the percentage color, defaults to the theme's primary color                                                                                            |
 | `leftRightText`                       | This parameter is the enum value for the left and right text (min and max value - label) - accepted value `leftOnly`, `rightOnly`, `both`, `none`, default value: `none` |
 | `leftTextStyle`                       | This parameter is the text style for the left text                                                                                                                       |
 | `rightTextStyle`                      | This parameter is the text style for the right text                                                                                                                      |
