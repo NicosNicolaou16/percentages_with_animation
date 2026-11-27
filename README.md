@@ -62,7 +62,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `percentageColor`       | This parameter is the percentage color, defaults to the theme's primary color                                                     |
 | `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
-| `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
+| `centerTextStyle`       | This parameter is the text style of the center text, defaults to the theme's text style                                           |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
 | `onCurrentValue`        | This parameter is the call back to get the current percentage value during the animation (optional)                               |
 
@@ -79,7 +79,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `percentageColor`       | This parameter is the percentage color, defaults to the theme's primary color                                                     |
 | `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
-| `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
+| `centerTextStyle`       | This parameter is the text style of the center text, defaults to the theme's text style                                           |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
 | `onCurrentValue`        | This parameter is the call back to get the current percentage value during the animation (optional)                               |
 
@@ -97,7 +97,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `topColor`              | This parameter is the remaining color for the percentage circle                                                                   |
 | `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
-| `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
+| `centerTextStyle`       | This parameter is the text style of the center text, defaults to the theme's text style                                           |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
 | `onCurrentValue`        | This parameter is the call back to get the current percentage value during the animation (optional)                               |
 
@@ -119,7 +119,7 @@ Dart Version: 3.13.5 <br /> <br />
 | `bottomColor`           | This parameter is the bottom color for the percentage                                                                             |
 | `backgroundColor`       | This parameter is the circle color behind the percentage, defaults to the theme's onSurface color at about 12% opacity            |
 | `centerText`            | This parameter is a custom center text with default value null (if it null then show the percentage value)                        |
-| `centerTextStyle`       | This parameter is the text style of the label for the percentage text                                                             |
+| `centerTextStyle`       | This parameter is the text style of the center text, defaults to the theme's text style                                           |
 | `showPercentageSymbol`  | This parameter shows a `%` symbol after the percentage value, default value: false                                                |
 | `onCurrentValue`        | This parameter is the call back to get the current percentage value during the animation (optional)                               |
 
