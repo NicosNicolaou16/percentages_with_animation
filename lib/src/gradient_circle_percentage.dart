@@ -23,19 +23,19 @@ class GradientCirclePercentage extends StatefulWidget {
   final double backgroundStrokeWidth;
 
   /// This parameter is the bottom color for the percentage
-  final Color bottomColor;
+  final Color? bottomColor;
 
   /// This parameter is the remaining color for the percentage circle
-  final Color topColor;
+  final Color? topColor;
 
   /// This parameter is the circle color behind of the percentage
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   /// This parameter is a custom center text with default value null (if it null then show the percentage value)
   final String? centerText;
 
   /// This parameter is the text style of the label for the percentage text
-  final TextStyle centerTextStyle;
+  final TextStyle? centerTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
   final bool showPercentageSymbol;
@@ -51,11 +51,11 @@ class GradientCirclePercentage extends StatefulWidget {
     this.duration = 1000,
     required this.percentageStrokeWidth,
     required this.backgroundStrokeWidth,
-    this.bottomColor = Colors.black,
-    this.topColor = Colors.white,
-    this.backgroundColor = Colors.white,
+    this.bottomColor,
+    this.topColor,
+    this.backgroundColor,
     this.centerText,
-    this.centerTextStyle = const TextStyle(color: Colors.black),
+    this.centerTextStyle,
     this.showPercentageSymbol = false,
     this.onCurrentValue,
   })  : assert(maxPercentage > 0),
@@ -74,6 +74,10 @@ class _GradientCirclePercentageState extends State<GradientCirclePercentage> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final bottomColor = widget.bottomColor ?? colors.primary;
+    final topColor = widget.topColor ?? colors.surface;
+    final backgroundColor = widget.backgroundColor ?? context.defaultRingColor;
     return TweenAnimationBuilder(
       duration: Duration(milliseconds: widget.duration),
       curve: Curves.easeIn,
@@ -102,14 +106,14 @@ class _GradientCirclePercentageState extends State<GradientCirclePercentage> {
             color: Colors.transparent,
             border: Border.all(
               width: widget.backgroundStrokeWidth,
-              color: widget.backgroundColor,
+              color: backgroundColor,
             ),
           ),
           child: CustomPaint(
             painter: GradientCirclePainter(
               currentPercentage: value,
-              topColor: widget.topColor,
-              bottomColor: widget.bottomColor,
+              topColor: topColor,
+              bottomColor: bottomColor,
             ),
             child: Center(
               child: Text(
