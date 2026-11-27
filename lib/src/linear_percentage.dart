@@ -27,10 +27,10 @@ class LinearPercentage extends StatefulWidget {
   final Decoration? percentageDecoration;
 
   /// This parameter is the background color behind of the percentage view with default value black26
-  final Color backgroundColor;
+  final Color? backgroundColor;
 
   /// This parameter is the percentage color with default value black
-  final Color percentageColor;
+  final Color? percentageColor;
 
   /// This parameter is the enum value for the left and right text (min and max value - label) - accepted value `leftOnly`, `rightOnly`, `both`, `none`, default value: `none`
   final LeftRightText leftRightText;
@@ -68,8 +68,8 @@ class LinearPercentage extends StatefulWidget {
     this.duration = 1000,
     this.backgroundDecoration,
     this.percentageDecoration,
-    this.backgroundColor = Colors.black26,
-    this.percentageColor = Colors.black,
+    this.backgroundColor,
+    this.percentageColor,
     this.leftRightText = LeftRightText.none,
     this.leftTextStyle,
     this.rightTextStyle,
@@ -94,6 +94,9 @@ class _LinearPercentageState extends State<LinearPercentage> {
 
   @override
   Widget build(BuildContext context) {
+    final backgroundColor = widget.backgroundColor ?? context.defaultTrackColor;
+    final percentageColor =
+        widget.percentageColor ?? context.defaultPercentageColor;
     return Row(
       children: [
         if (widget.leftRightText == LeftRightText.leftOnly ||
@@ -111,7 +114,7 @@ class _LinearPercentageState extends State<LinearPercentage> {
                     width: maxWidth,
                     height: widget.backgroundHeight,
                     color: widget.backgroundDecoration == null
-                        ? widget.backgroundColor
+                        ? backgroundColor
                         : null,
                     decoration: widget.backgroundDecoration,
                   ),
@@ -142,7 +145,7 @@ class _LinearPercentageState extends State<LinearPercentage> {
                         width: value,
                         height: widget.percentageHeight,
                         color: widget.percentageDecoration == null
-                            ? widget.percentageColor
+                            ? percentageColor
                             : null,
                         decoration: widget.percentageDecoration,
                         child: Padding(
