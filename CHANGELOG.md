@@ -1,6 +1,14 @@
-## 1.1.8
+## 1.2.0
 
-Breaking changes:
+Changes in default behavior (please read before upgrading):
+- Migrated from the built-in `package:flutter/material.dart` to the standalone
+  [`material_ui`](https://pub.dev/packages/material_ui) package
+  (`material_ui: ^1.0.0`).
+- Requires Flutter 3.44.0 or later and Dart 3.12.0 or later (was Flutter 3.10
+  and Dart 3.0). Apps on older Flutter stay on 1.1.7 automatically.
+- Apps that still use `package:flutter/material.dart` get the standard
+  Material default colors instead of their theme colors. Colors passed
+  explicitly are unchanged (see "About `material_ui`" in the README).
 - Default colors now follow the app theme (light and dark mode) instead of
   hard-coded colors. Colors you pass explicitly are unchanged:
   - `CirclePercentage`, `CircularPercentage`, `LinearPercentage`:
@@ -14,13 +22,29 @@ Breaking changes:
     slightly stronger one (was black26).
 - `centerTextStyle` now defaults to the surrounding theme text style
   (was black).
-- The `LinearPercentage` on-bar label now defaults to white or black,
-  whichever contrasts with the bar.
 
-Migration: to keep the 1.x look, pass the old values explicitly, e.g.
-`percentageColor: Colors.black`, `backgroundColor: Colors.black12`,
-`centerTextStyle: const TextStyle(color: Colors.black)`, and for
-`WavePercentage` `waveColor: Colors.green`.
+Fixes and improvements:
+- The `LinearPercentage` on-bar label now defaults to white or black,
+  whichever contrasts with the bar (before, it was black on the default
+  black bar).
+- The widgets now update their default colors when the app switches between
+  light and dark mode at runtime, including the `WavePercentage` wave color.
+- The white background ring of `GradientCirclePercentage` and
+  `WavePercentage` is now visible on light backgrounds too.
+
+Documentation:
+- README: documented the new theme-based default colors, the minimum
+  Flutter and Dart versions, and the `material_ui` dependency.
+- README: removed the `bottomColor` row from the `WavePercentage` table
+  (that widget has no such parameter) and fixed a few typos.
+- Updated the pub.dev topics.
+- Migrated the example project to `material_ui`.
+
+Migration:
+- To keep the 1.1.7 look, pass the old values explicitly, e.g.
+  `percentageColor: Colors.black`, `backgroundColor: Colors.black12`,
+  `centerTextStyle: const TextStyle(color: Colors.black)`, and for
+  `WavePercentage` `waveColor: Colors.green`.
 
 ## 1.1.7
 
