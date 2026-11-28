@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:percentages_with_animation/percentages_with_animation.dart';
 import 'package:percentages_with_animation/src/builder/percentage_builder.dart';
 import 'package:percentages_with_animation/src/extensions/extensions.dart';
@@ -26,11 +26,12 @@ class LinearPercentage extends StatefulWidget {
   /// This parameter is the percentage decoration
   final Decoration? percentageDecoration;
 
-  /// This parameter is the background color behind of the percentage view with default value black26
-  final Color backgroundColor;
+  /// The track color behind the percentage bar, defaults to the theme's
+  /// onSurface color at about 26% opacity
+  final Color? backgroundColor;
 
-  /// This parameter is the percentage color with default value black
-  final Color percentageColor;
+  /// The percentage bar color, defaults to the theme's primary color
+  final Color? percentageColor;
 
   /// This parameter is the enum value for the left and right text (min and max value - label) - accepted value `leftOnly`, `rightOnly`, `both`, `none`, default value: `none`
   final LeftRightText leftRightText;
@@ -50,7 +51,10 @@ class LinearPercentage extends StatefulWidget {
   /// This parameter is the option to show the percentage value on percentage view with default value: false
   final bool showPercentageOnPercentageView;
 
-  /// This parameter is the text style for percentage on percentage view
+  /// The text style for the label on the percentage bar. Defaults to white or
+  /// black, whichever contrasts with [percentageColor]. When you use
+  /// [percentageDecoration], set this style yourself, because the contrast is
+  /// calculated from [percentageColor], not from the decoration.
   final TextStyle? percentageOnPercentageViewTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
@@ -68,8 +72,8 @@ class LinearPercentage extends StatefulWidget {
     this.duration = 1000,
     this.backgroundDecoration,
     this.percentageDecoration,
-    this.backgroundColor = Colors.black26,
-    this.percentageColor = Colors.black,
+    this.backgroundColor,
+    this.percentageColor,
     this.leftRightText = LeftRightText.none,
     this.leftTextStyle,
     this.rightTextStyle,
@@ -94,6 +98,9 @@ class _LinearPercentageState extends State<LinearPercentage> {
 
   @override
   Widget build(BuildContext context) {
+    final backgroundColor = widget.backgroundColor ?? context.defaultTrackColor;
+    final percentageColor =
+        widget.percentageColor ?? context.defaultPercentageColor;
     return Row(
       children: [
         if (widget.leftRightText == LeftRightText.leftOnly ||
@@ -111,7 +118,7 @@ class _LinearPercentageState extends State<LinearPercentage> {
                     width: maxWidth,
                     height: widget.backgroundHeight,
                     color: widget.backgroundDecoration == null
-                        ? widget.backgroundColor
+                        ? backgroundColor
                         : null,
                     decoration: widget.backgroundDecoration,
                   ),
@@ -142,13 +149,13 @@ class _LinearPercentageState extends State<LinearPercentage> {
                         width: value,
                         height: widget.percentageHeight,
                         color: widget.percentageDecoration == null
-                            ? widget.percentageColor
+                            ? percentageColor
                             : null,
                         decoration: widget.percentageDecoration,
                         child: Padding(
                           padding: const EdgeInsets.only(right: 8.0),
                           child: widget.showPercentageOnPercentageView == true
-                              ? _labelOnPercentage()
+                              ? _labelOnPercentage(percentageColor)
                               : null,
                         ),
                       );
@@ -200,13 +207,18 @@ class _LinearPercentageState extends State<LinearPercentage> {
     );
   }
 
-  Widget _labelOnPercentage() {
+  Widget _labelOnPercentage(Color barColor) {
+    final onBarColor =
+        ThemeData.estimateBrightnessForColor(barColor) == Brightness.dark
+            ? Colors.white
+            : Colors.black;
     return Align(
       alignment: Alignment.centerRight,
       child: Text(
         "${widget.currentPercentage.formatted.withPercentageSymbol(widget.showPercentageSymbol)}"
         "/${widget.maxPercentage.formatted.withPercentageSymbol(widget.showPercentageSymbol)}",
-        style: widget.percentageOnPercentageViewTextStyle,
+        style: widget.percentageOnPercentageViewTextStyle ??
+            TextStyle(color: onBarColor),
       ),
     );
   }

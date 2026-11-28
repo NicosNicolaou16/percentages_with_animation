@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:percentages_with_animation/src/extensions/extensions.dart';
 
 import 'custom_painter/wave_painter.dart';
@@ -22,8 +22,8 @@ class WavePercentage extends StatefulWidget {
   /// This parameter is the duration for the animation with default value 1000 ms
   final int duration;
 
-  /// This parameter is the wave color with default value green
-  final Color waveColor;
+  /// The wave color, defaults to the theme's primary color
+  final Color? waveColor;
 
   /// This parameter is the color animation begin with default value null (if it null then use the waveColor)
   final Color? colorAnimationBegin;
@@ -40,14 +40,15 @@ class WavePercentage extends StatefulWidget {
   /// This parameter is the stroke width for the background gradient circle
   final double backgroundStrokeWidth;
 
-  /// This parameter is the circle color behind of the percentage
-  final Color backgroundColor;
+  /// The ring color behind the percentage, defaults to the theme's onSurface
+  /// color at about 12% opacity
+  final Color? backgroundColor;
 
   /// This parameter is a custom center text with default value null (if it null then show the percentage value)
   final String? centerText;
 
-  /// This parameter is the text style of the label for the percentage text
-  final TextStyle centerTextStyle;
+  /// The text style for the center text, defaults to the theme's text style
+  final TextStyle? centerTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
   final bool showPercentageSymbol;
@@ -62,15 +63,15 @@ class WavePercentage extends StatefulWidget {
     this.waveFrequency = 2,
     this.size = 100,
     this.duration = 1000,
-    this.waveColor = Colors.green,
+    this.waveColor,
     this.colorAnimationBegin,
     this.colorAnimationEnd,
     this.amplitudeBegin = 10,
     this.amplitudeEnd = 10,
     required this.backgroundStrokeWidth,
-    this.backgroundColor = Colors.white,
+    this.backgroundColor,
     this.centerText,
-    this.centerTextStyle = const TextStyle(color: Colors.black),
+    this.centerTextStyle,
     this.showPercentageSymbol = false,
     this.onCurrentValue,
   })  : assert(maxPercentage > 0),
@@ -114,9 +115,15 @@ class _WavePercentageState extends State<WavePercentage>
   /// Calculate the two pi value
   static const double _twoPi = 2 * pi;
 
+  /// The wave color actually used: the widget's waveColor, or the theme's
+  /// primary color when none is set
+  late Color _waveColor;
+
   @override
   void initState() {
-    /// Wave color animation
+    super.initState();
+
+    /// Wave movement animation
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 4),
@@ -127,18 +134,6 @@ class _WavePercentageState extends State<WavePercentage>
       vsync: this,
       duration: const Duration(seconds: 3),
     );
-    // Fall back to waveColor for any color that isn't set, so the tween
-    // never produces null.
-    _colorAnimation = ColorTween(
-      begin: widget.colorAnimationBegin ?? widget.waveColor,
-      end: widget.colorAnimationEnd ?? widget.waveColor,
-    ).animate(_colorController);
-    // Only run the color animation when the user actually asked for it.
-    // Otherwise the controller stays idle (no wasted ticks).
-    if (widget.colorAnimationBegin != null ||
-        widget.colorAnimationEnd != null) {
-      _colorController.repeat(reverse: true);
-    }
 
     /// Amplitude animation
     _amplitudeController = AnimationController(
@@ -150,7 +145,6 @@ class _WavePercentageState extends State<WavePercentage>
       end: widget.amplitudeEnd,
     );
     _amplitudeAnimation = _amplitudeTween.animate(_amplitudeController);
-    super.initState();
   }
 
   @override
@@ -187,7 +181,8 @@ class _WavePercentageState extends State<WavePercentage>
     super.didUpdateWidget(oldWidget);
 
     // Apply new amplitudes, unless the wave is currently flattened at 100%
-    // (un-flattening restores the user's amplitudes anyway).
+    // (un-flattening restores the user's amplitudes anyway). Without this,
+    // amplitude changes after the first build are ignored.
     if (!_isFlattened &&
         (oldWidget.amplitudeBegin != widget.amplitudeBegin ||
             oldWidget.amplitudeEnd != widget.amplitudeEnd)) {
@@ -199,26 +194,47 @@ class _WavePercentageState extends State<WavePercentage>
     }
 
     // Rebuild the color animation if any color input changed.
+    // _updateColorAnimation() resolves the theme color and starts or stops
+    // the color controller, so no other color code is needed here.
     if (oldWidget.colorAnimationBegin != widget.colorAnimationBegin ||
         oldWidget.colorAnimationEnd != widget.colorAnimationEnd ||
         oldWidget.waveColor != widget.waveColor) {
-      _colorAnimation = ColorTween(
-        begin: widget.colorAnimationBegin ?? widget.waveColor,
-        end: widget.colorAnimationEnd ?? widget.waveColor,
-      ).animate(_colorController);
+      _updateColorAnimation();
+    }
+  }
 
-      // Start or stop the color controller to match the new settings.
-      if (widget.colorAnimationBegin != null ||
-          widget.colorAnimationEnd != null) {
+  /// Builds the color tween from the resolved wave color, and starts or stops
+  /// the color controller to match the settings
+  void _updateColorAnimation() {
+    _waveColor = widget.waveColor ?? Theme.of(context).colorScheme.primary;
+    _colorAnimation = ColorTween(
+      begin: widget.colorAnimationBegin ?? _waveColor,
+      end: widget.colorAnimationEnd ?? _waveColor,
+    ).animate(_colorController);
+
+    final hasColorAnimation =
+        widget.colorAnimationBegin != null || widget.colorAnimationEnd != null;
+    if (hasColorAnimation) {
+      // Don't restart a running animation on every theme change.
+      if (!_colorController.isAnimating) {
         _colorController.repeat(reverse: true);
-      } else {
-        _colorController.stop();
       }
+    } else {
+      _colorController.stop();
     }
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Runs right after initState and again when the theme changes
+    // (e.g. light ↔ dark), so the default wave color follows the theme.
+    _updateColorAnimation();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final backgroundColor = widget.backgroundColor ?? context.defaultRingColor;
     return TweenAnimationBuilder(
       duration: Duration(milliseconds: widget.duration),
       curve: Curves.easeIn,
@@ -248,7 +264,7 @@ class _WavePercentageState extends State<WavePercentage>
             color: Colors.transparent,
             border: Border.all(
               width: widget.backgroundStrokeWidth,
-              color: widget.backgroundColor,
+              color: backgroundColor,
             ),
           ),
           child: AnimatedBuilder(
@@ -260,7 +276,7 @@ class _WavePercentageState extends State<WavePercentage>
                     waveFrequency: widget.waveFrequency,
                     waveAmplitude: _amplitudeAnimation.value,
                     wavePhase: _controller.value * _twoPi,
-                    waveColor: _colorAnimation.value ?? widget.waveColor,
+                    waveColor: _colorAnimation.value ?? _waveColor,
                   ),
                   child: Center(
                     child: Text(

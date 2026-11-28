@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:percentages_with_animation/src/custom_painter/fill_painter.dart';
 import 'package:percentages_with_animation/src/extensions/extensions.dart';
 
@@ -19,17 +19,19 @@ class CirclePercentage extends StatefulWidget {
   /// This parameter is the stroke width for the background gradient circle
   final double backgroundStrokeWidth;
 
-  /// This parameter is the bottom color for the percentage
-  final Color percentageColor;
+  /// The fill color for the percentage, defaults to the theme's primary color
+  final Color? percentageColor;
 
-  /// This parameter is the circle color behind of the percentage
-  final Color backgroundColor;
+  /// The ring color behind the percentage, defaults to the theme's onSurface
+  /// color at about 12% opacity
+  final Color? backgroundColor;
 
   /// This parameter is a custom center text with default value null (if it null then show the percentage value)
   final String? centerText;
 
-  /// This parameter is the text style of the label for the percentage text
-  final TextStyle centerTextStyle;
+  /// The text style for the center text. Defaults to the surrounding text
+  /// style, which already follows the app theme
+  final TextStyle? centerTextStyle;
 
   /// Whether to show a `%` symbol after the percentage value, default value: false
   final bool showPercentageSymbol;
@@ -44,10 +46,10 @@ class CirclePercentage extends StatefulWidget {
     this.size = 100,
     this.duration = 1000,
     required this.backgroundStrokeWidth,
-    this.percentageColor = Colors.black,
-    this.backgroundColor = Colors.black12,
+    this.percentageColor,
+    this.backgroundColor,
     this.centerText,
-    this.centerTextStyle = const TextStyle(color: Colors.black),
+    this.centerTextStyle,
     this.showPercentageSymbol = false,
     this.onCurrentValue,
   })  : assert(maxPercentage > 0),
@@ -65,6 +67,9 @@ class _CirclePercentageState extends State<CirclePercentage> {
 
   @override
   Widget build(BuildContext context) {
+    final percentageColor =
+        widget.percentageColor ?? context.defaultPercentageColor;
+    final backgroundColor = widget.backgroundColor ?? context.defaultRingColor;
     return TweenAnimationBuilder(
       duration: Duration(milliseconds: widget.duration),
       curve: Curves.easeIn,
@@ -94,13 +99,13 @@ class _CirclePercentageState extends State<CirclePercentage> {
             color: Colors.transparent,
             border: Border.all(
               width: widget.backgroundStrokeWidth,
-              color: widget.backgroundColor,
+              color: backgroundColor,
             ),
           ),
           child: CustomPaint(
             painter: FillPainter(
               currentState: value,
-              color: widget.percentageColor,
+              color: percentageColor,
             ),
             child: Center(
               child: Text(
