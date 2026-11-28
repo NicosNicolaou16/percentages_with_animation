@@ -12,8 +12,8 @@ A collection of highly customizable percentage widgets for Flutter, designed wit
 
 ## 🚀 Getting started
 
-Minimum Flutter SDK: 3.10.0 <br />
-Minimum Dart SDK: 3.0.0 <br />
+Minimum Flutter SDK: 3.44.0 <br />
+Minimum Dart SDK: 3.12.0 <br />
 
 Tested with: <br />
 Flutter SDK version: 3.47.7 <br />
