@@ -1,11 +1,11 @@
 name: percentages_with_animation
 description: "Animated, customizable percentage widgets: linear, circular, gradient circle and wave."
 topics:
-  - linear
-  - circular
-  - circle
-  - gradient
-  - wave
+  - progress-indicator
+  - progress-bar
+  - animation
+  - widget
+  - ui
 version: 1.1.7
 homepage: https://github.com/NicosNicolaou16/percentages_with_animation
 repository: https://github.com/NicosNicolaou16/percentages_with_animation
