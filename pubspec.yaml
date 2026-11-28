@@ -12,13 +12,14 @@ repository: https://github.com/NicosNicolaou16/percentages_with_animation
 issue_tracker: https://github.com/NicosNicolaou16/percentages_with_animation/issues
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
-  flutter: ">=3.10.0"
+  sdk: '>=3.12.0 <4.0.0'
+  flutter: ">=3.44.0"
 
 dependencies:
   flutter:
     sdk: flutter
 
+  material_ui: ^1.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

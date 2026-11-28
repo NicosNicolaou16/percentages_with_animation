@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:percentages_with_animation/src/custom_painter/gradient_circle_painter.dart';
 import 'package:percentages_with_animation/src/extensions/extensions.dart';
 
