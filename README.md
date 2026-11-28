@@ -15,6 +15,23 @@ A collection of highly customizable percentage widgets for Flutter, designed wit
 Minimum Flutter SDK: 3.44.0 <br />
 Minimum Dart SDK: 3.12.0 <br />
 
+### About `material_ui`
+
+Since 2.0.0 this package uses [`material_ui`](https://pub.dev/packages/material_ui),
+the standalone Material library that replaces the deprecated `package:flutter/material.dart`.
+
+- The package depends on `material_ui: ^1.0.0`. This is not a pin to 1.0.0:
+  it allows every 1.x version, and pub picks the newest one that your
+  Flutter version supports.
+- The range starts at 1.0.0 to keep supporting Flutter 3.44, because
+  `material_ui` 1.4.0 and newer need Flutter 3.47. On Flutter 3.44–3.46 you
+  get `material_ui` 1.2.0; on Flutter 3.47 and newer you get the latest 1.x.
+- On Flutter older than 3.44, pub keeps you on version 1.1.7 automatically.
+- If your app still uses `package:flutter/material.dart`, the widgets can't
+  read your app's theme, so the default colors fall back to the standard
+  Material colors. Colors you pass explicitly always work. To get
+  theme-based colors, migrate your app to `material_ui`, or keep using 1.1.7.
+
 Tested with: <br />
 Flutter SDK version: 3.47.7 <br />
 Dart Version: 3.13.5 <br /> <br />
