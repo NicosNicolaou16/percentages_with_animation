@@ -12,6 +12,10 @@ A collection of highly customizable percentage widgets for Flutter, designed wit
 
 ## 🚀 Getting started
 
+> **Upgrading to 1.2.0?** Default colors now follow your app's theme instead
+> of black/white. To keep the old look, pass the colors explicitly (see the
+> CHANGELOG).
+
 Minimum Flutter SDK: 3.44.0 <br />
 Minimum Dart SDK: 3.12.0 <br />
 
